@@ -1,0 +1,10 @@
+DATA_DIR = "data"
+IMG_SIZE = 256
+BATCH_SIZE = 8
+LR = 1e-3
+EPOCHS = 50
+SEED = 42
+NUM_CLASSES = 8
+TRAIN_RATIO = 0.8
+WANDB_PROJECT = "stanford-bg-segmentation"
+CHECKPOINT_DIR = "checkpoints"
