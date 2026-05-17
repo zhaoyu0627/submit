@@ -1,7 +1,6 @@
 # Flowers102 ImageNet 预训练 CNN 微调实验
 
-本项目完成作业任务 1 的核心要求：在 102 Category Flower Dataset 上微调 ImageNet 预训练 ResNet，并完成超参数分析、预训练消融和注意力机制对比。题目标题里写了“宠物识别”，但正文和本地数据都是 Flowers102，因此本实现按 102 类花卉识别完成。
-
+本项目完成作业任务 1 的核心要求：在 102 Category Flower Dataset 上微调 ImageNet 预训练 ResNet，并完成超参数分析、预训练消融和注意力机制对比。
 ## 1. 项目结构
 
 ```text
@@ -202,29 +201,3 @@ python -m src.evaluate \
   --split test \
   --device auto
 ```
-
-## 5. 建议写入报告的实验表
-
-超参数分析建议单独成表：
-
-| 实验 | epochs | batch_size | lr_backbone | lr_head | weight_decay | scheduler | 目的 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| hparam_ref_e30_bs128_cosine_wd1e-4 | 30 | 128 | 1e-4 | 1e-3 | 1e-4 | cosine | 参考设置 |
-| hparam_short_e15_bs128 | 15 | 128 | 1e-4 | 1e-3 | 1e-4 | cosine | 训练轮数偏少 |
-| hparam_long_e50_bs128 | 50 | 128 | 1e-4 | 1e-3 | 1e-4 | cosine | 训练轮数增加 |
-| hparam_lr_low_5e-5_5e-4 | 30 | 128 | 5e-5 | 5e-4 | 1e-4 | cosine | 学习率降低 |
-| hparam_bs64 | 30 | 64 | 1e-4 | 1e-3 | 1e-4 | cosine | batch size 变化 |
-| hparam_wd1e-3 | 30 | 128 | 1e-4 | 1e-3 | 1e-3 | cosine | 正则强度变化 |
-| hparam_step_scheduler | 30 | 128 | 1e-4 | 1e-3 | 1e-4 | step | 调度策略变化 |
-
-核心对比实验建议成表：
-
-| 实验 | backbone | pretrained | attention | lr_backbone | lr_head | 目的 |
-| --- | --- | --- | --- | --- | --- | --- |
-| Baseline | ResNet-18 | 是 | none | 1e-4 | 1e-3 | 基础微调结果 |
-| 低学习率 | ResNet-18 | 是 | none | 5e-5 | 5e-4 | 学习率敏感性 |
-| 随机初始化 | ResNet-18 | 否 | none | 1e-3 | 1e-3 | 预训练消融 |
-| SE | ResNet-18 | 是 | se | 1e-4 | 1e-3 | 注意力机制对比 |
-| CBAM | ResNet-18 | 是 | cbam | 1e-4 | 1e-3 | 注意力机制对比 |
-
-报告中重点比较 `best_val_acc` 和 `test_acc`。一般预期是：ImageNet 预训练显著优于随机初始化；SE/CBAM 可能提升，也可能因数据量小和训练轮数不足出现轻微波动，需要用验证集和测试集结果客观分析。
